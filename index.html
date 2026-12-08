@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GozcuGames — Alif Ba Adventure</title>
+  <meta name="description" content="Learn Arabic letters through play, build your Ottoman village, and explore the stars. By GozcuGames.">
+  <meta property="og:title" content="GozcuGames — Alif Ba Adventure">
+  <meta property="og:description" content="Learn Arabic letters through play, build your Ottoman village, and explore the stars.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#060f1f">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+<canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand-link" href="./" aria-label="GozcuGames Home">
+      <img class="brand-icon" src="assets/img/app-icon.webp" alt="Alif Ba Adventure Icon" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">GozcuGames</span>
+        <span class="brand-sub" data-i18n="brandSub">Alif Ba Adventure</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="./" class="active" aria-current="page" data-i18n="navHome">Home</a>
+      <a href="./privacyPolicy/" data-i18n="navPrivacy">Privacy Policy</a>
+      <a href="./contact/" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="ar">AR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">GozcuGames · Mobile Game</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="heroTitle">
+          Alif Ba <span class="gold-accent">Adventure</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Learn Arabic letters through play, build your Ottoman village, and explore the stars.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-gold btn-store" href="https://apps.apple.com/app/id6787230466" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.02 1.1.08 2.21-.55 2.89-1.37z"/></svg>
+            <span class="store-meta">
+              <span class="store-kicker" data-i18n="storeAppKicker">Download on the</span>
+              <span class="store-name">App Store</span>
+            </span>
+          </a>
+
+          <a class="btn btn-glass btn-store" href="https://play.google.com/store/apps/details?id=com.gozcugames.alifba" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a1.65 1.65 0 0 1-.61-1.29V3.104c0-.51.233-.97.609-1.29zm11.24 11.24 2.845 2.845-11.24 6.425 8.395-9.27zm3.822-3.822 2.633 1.505c.86.492.86 1.734 0 2.226l-2.633 1.505-3.112-3.112 3.112-3.124zM6.454 1.676l11.24 6.425-2.845 2.845-8.395-9.27z"/></svg>
+            <span class="store-meta">
+              <span class="store-kicker" data-i18n="storePlayKicker">Get it on</span>
+              <span class="store-name">Google Play</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-quick-links">
+          <a href="./privacyPolicy/" data-i18n="navPrivacy">Privacy Policy</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="./contact/" data-i18n="navContact">Contact</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage-frame" data-tilt-stage>
+          <div class="stage-screen">
+            <img src="assets/img/splash-hero.webp" alt="Alif Ba Adventure World" width="1280" height="720" fetchpriority="high">
+          </div>
+        </div>
+        <img class="stage-floater floater-observatory" src="assets/img/observatory-lv5.webp" alt="" aria-hidden="true" width="138" height="138">
+        <img class="stage-floater floater-mosque" src="assets/img/mosque-lv5.webp" alt="" aria-hidden="true" width="132" height="132">
+        <img class="stage-floater floater-owl" src="assets/img/owl-mascot.webp" alt="" aria-hidden="true" width="96" height="96">
+      </div>
+    </div>
+
+    <div class="horizon-band" aria-hidden="true">
+      <img src="assets/img/horizon-ottoman.webp" alt="" width="2400" height="300">
+    </div>
+  </section>
+
+  <!-- 4 CONCISE HIGHLIGHTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker" data-i18n="featKicker">What Awaits You</span>
+          <h2 class="section-title" data-i18n="featTitle">Play, Learn &amp; Build</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card reveal">
+          <div class="bento-art">
+            <img src="assets/img/kabe-landmark.webp" alt="Historic Journey" loading="lazy">
+          </div>
+          <div>
+            <h3 class="bento-title" data-i18n="f1Title">Letter Journey</h3>
+            <p class="bento-desc" data-i18n="f1Desc">Learn and trace Arabic letters through adventure.</p>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-art">
+            <img src="assets/img/mansion-lv5.webp" alt="Ottoman Village" loading="lazy">
+          </div>
+          <div>
+            <h3 class="bento-title" data-i18n="f2Title">Ottoman Village</h3>
+            <p class="bento-desc" data-i18n="f2Desc">Build, upgrade, and decorate your own village.</p>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-art rounded-art">
+            <img src="assets/img/card-tangram.webp" alt="Library Puzzles" loading="lazy">
+          </div>
+          <div>
+            <h3 class="bento-title" data-i18n="f3Title">Puzzles &amp; Stars</h3>
+            <p class="bento-desc" data-i18n="f3Desc">Solve library games and watch the night sky.</p>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-art">
+            <img src="assets/img/owl-mascot.webp" alt="Family Friendly Mascot" loading="lazy">
+          </div>
+          <div>
+            <h3 class="bento-title" data-i18n="f4Title">Family World</h3>
+            <p class="bento-desc" data-i18n="f4Desc">Warm, hand-illustrated world crafted for kids.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VILLAGE SHOWCASE -->
+  <section class="section" style="padding-top: 12px;">
+    <div class="container">
+      <div class="village-panel reveal">
+        <div class="village-spotlight">
+          <div class="village-halo" aria-hidden="true"></div>
+          <img id="village-spot-img" class="village-spotlight-img" src="assets/img/mosque-lv5.webp" alt="Village Mosque" width="224" height="224">
+          <div class="village-spotlight-meta">
+            <h3 id="village-spot-name" class="village-spotlight-name">Grand Mosque</h3>
+            <p id="village-spot-line" class="village-spotlight-line">Heart of the village, lit with golden lanterns.</p>
+          </div>
+        </div>
+
+        <div class="village-dock-wrap">
+          <div>
+            <span class="section-kicker" data-i18n="vilKicker">Living Village</span>
+            <h2 class="section-title" data-i18n="vilTitle">Explore Every Building</h2>
+          </div>
+
+          <div class="village-dock" role="tablist" aria-label="Village Buildings">
+            <button type="button" class="village-tab active" role="tab" aria-selected="true" data-building="mosque">
+              <img src="assets/img/mosque-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bMosque">Mosque</span>
+            </button>
+            <button type="button" class="village-tab" role="tab" aria-selected="false" data-building="observatory">
+              <img src="assets/img/observatory-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bObservatory">Observatory</span>
+            </button>
+            <button type="button" class="village-tab" role="tab" aria-selected="false" data-building="library">
+              <img src="assets/img/library-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bLibrary">Library</span>
+            </button>
+            <button type="button" class="village-tab" role="tab" aria-selected="false" data-building="mansion">
+              <img src="assets/img/mansion-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bMansion">Mansion</span>
+            </button>
+            <button type="button" class="village-tab" role="tab" aria-selected="false" data-building="bazaar">
+              <img src="assets/img/bazaar-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bBazaar">Bazaar</span>
+            </button>
+            <button type="button" class="village-tab" role="tab" aria-selected="false" data-building="fountain">
+              <img src="assets/img/fountain-lv5.webp" alt="" loading="lazy">
+              <span data-i18n="bFountain">Fountain</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT DOWNLOAD & CONTACT CTA -->
+  <section class="section" style="padding-top: 12px; padding-bottom: 72px;">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="cta-left">
+          <img class="cta-owl" src="assets/img/owl-mascot.webp" alt="Scholar Owl Mascot" loading="lazy" width="108" height="108">
+          <div>
+            <h2 class="cta-title" data-i18n="ctaTitle">Start Your Adventure</h2>
+            <p class="cta-sub" data-i18n="ctaSub">Available on iOS &amp; Android — questions? Reach out anytime.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-gold" href="https://apps.apple.com/app/id6787230466" target="_blank" rel="noopener noreferrer">App Store</a>
+          <a class="btn btn-emerald" href="https://play.google.com/store/apps/details?id=com.gozcugames.alifba" target="_blank" rel="noopener noreferrer">Google Play</a>
+          <a class="btn btn-glass" href="./contact/" data-i18n="navContact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="./">
+      <img src="assets/img/app-icon.webp" alt="GozcuGames" width="30" height="30">
+      <span>GozcuGames</span>
+    </a>
+
+    <div class="footer-links">
+      <a href="./privacyPolicy/" data-i18n="navPrivacy">Privacy Policy</a>
+      <a href="./contact/" data-i18n="navContact">Contact</a>
+      <a href="mailto:gozcugamesofficial@gmail.com">gozcugamesofficial@gmail.com</a>
+    </div>
+
+    <div class="footer-copy">© 2026 GozcuGames · <span data-i18n="footerRights">All rights reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+  window.PAGE_I18N = {
+    en: {
+      pageTitle: 'GozcuGames — Alif Ba Adventure',
+      heroBadge: 'GozcuGames · Mobile Game',
+      heroTitle: 'Alif Ba <span class="gold-accent">Adventure</span>',
+      heroSubtitle: 'Learn Arabic letters through play, build your Ottoman village, and explore the stars.',
+      featKicker: 'What Awaits You',
+      featTitle: 'Play, Learn & Build',
+      f1Title: 'Letter Journey',
+      f1Desc: 'Learn and trace Arabic letters through adventure.',
+      f2Title: 'Ottoman Village',
+      f2Desc: 'Build, upgrade, and decorate your own village.',
+      f3Title: 'Puzzles & Stars',
+      f3Desc: 'Solve library games and watch the night sky.',
+      f4Title: 'Family World',
+      f4Desc: 'Warm, hand-illustrated world crafted for kids.',
+      vilKicker: 'Living Village',
+      vilTitle: 'Explore Every Building',
+      bMosque: 'Mosque',
+      bObservatory: 'Observatory',
+      bLibrary: 'Library',
+      bMansion: 'Mansion',
+      bBazaar: 'Bazaar',
+      bFountain: 'Fountain',
+      ctaTitle: 'Start Your Adventure',
+      ctaSub: 'Available on iOS & Android — questions? Reach out anytime.'
+    },
+    tr: {
+      pageTitle: 'GozcuGames — Elif Ba Macerası',
+      heroBadge: 'GozcuGames · Mobil Oyun',
+      heroTitle: 'Elif Ba <span class="gold-accent">Macerası</span>',
+      heroSubtitle: 'Harfleri oynayarak öğren, Osmanlı köyünü kur ve gökyüzünü keşfet.',
+      featKicker: 'Seni Neler Bekliyor',
+      featTitle: 'Oyna, Öğren ve İnşa Et',
+      f1Title: 'Harf Yolculuğu',
+      f1Desc: 'Macera boyunca Elif-Ba harflerini çiz ve öğren.',
+      f2Title: 'Osmanlı Köyü',
+      f2Desc: 'Kendi köyünü kur, binalarını büyüt ve süsle.',
+      f3Title: 'Zeka ve Gökyüzü',
+      f3Desc: 'Kütüphanede oyunlar çöz, rasathanede yıldızları izle.',
+      f4Title: 'Aile Dostu Dünya',
+      f4Desc: 'Çocuklar için özenle çizilmiş sıcak bir dünya.',
+      vilKicker: 'Yaşayan Köy',
+      vilTitle: 'Her Binayı Keşfet',
+      bMosque: 'Cami',
+      bObservatory: 'Rasathane',
+      bLibrary: 'Kütüphane',
+      bMansion: 'Konak',
+      bBazaar: 'Çarşı',
+      bFountain: 'Çeşme',
+      ctaTitle: 'Maceraya Katıl',
+      ctaSub: 'iOS ve Android’de yayında — soruların için bize her zaman ulaş.'
+    },
+    ar: {
+      pageTitle: 'GozcuGames — مغامرة ألف باء',
+      heroBadge: 'GozcuGames · لعبة جوال',
+      heroTitle: 'مغامرة <span class="gold-accent">ألف باء</span>',
+      heroSubtitle: 'تعلّم الحروف العربية باللعب، ابنِ قريتك، واستكشف النجوم.',
+      featKicker: 'ما ينتظرك',
+      featTitle: 'العب، تعلّم وابنِ',
+      f1Title: 'رحلة الحروف',
+      f1Desc: 'تعلّم وارسم الحروف العربية عبر المغامرة.',
+      f2Title: 'قريتك الخاصة',
+      f2Desc: 'ابنِ قريتك وطوّر مبانيها وزيّنها.',
+      f3Title: 'ألغاز ونجوم',
+      f3Desc: 'حلّ ألعاب المكتبة وتأمل سماء المرصد.',
+      f4Title: 'عالم للعائلة',
+      f4Desc: 'عالم دافئ مرسوم بعناية للأطفال.',
+      vilKicker: 'القرية النابضة',
+      vilTitle: 'اكتشف كل مبنى',
+      bMosque: 'المسجد',
+      bObservatory: 'المرصد',
+      bLibrary: 'المكتبة',
+      bMansion: 'البيت',
+      bBazaar: 'السوق',
+      bFountain: 'السبيل',
+      ctaTitle: 'ابدأ المغامرة',
+      ctaSub: 'متوفرة على iOS و Android — تواصل معنا في أي وقت.'
+    }
+  };
+
+  const BUILDINGS = {
+    mosque: {
+      img: 'assets/img/mosque-lv5.webp',
+      en: ['Grand Mosque', 'Heart of the village, lit with golden lanterns.'],
+      tr: ['Köy Camisi', 'Altın fenerlerle aydınlanan köyün kalbi.'],
+      ar: ['المسجد الكبير', 'قلب القرية المضاء بالفوانيس الذهبية.']
+    },
+    observatory: {
+      img: 'assets/img/observatory-lv5.webp',
+      en: ['Star Observatory', 'Discover moons, planets, and constellations.'],
+      tr: ['Rasathane', 'Gezegenleri, ayı ve takımyıldızları keşfet.'],
+      ar: ['المرصد الفلكي', 'استكشف القمر والكواكب والنجوم.']
+    },
+    library: {
+      img: 'assets/img/library-lv5.webp',
+      en: ['Grand Library', 'Mini-games, patterns, and bright stories.'],
+      tr: ['Büyük Kütüphane', 'Zeka oyunları, desenler ve hikâyeler.'],
+      ar: ['المكتبة الكبرى', 'ألعاب ذكاء وأنماط وقصص ممتعة.']
+    },
+    mansion: {
+      img: 'assets/img/mansion-lv5.webp',
+      en: ['Cozy Mansion', 'Decorate your rooms with warm themes.'],
+      tr: ['Osmanlı Konağı', 'Odalarını sıcak temalarla dilediğince dekore et.'],
+      ar: ['البيت الدافئ', 'زيّن غرفك بتصاميم دافئة وجميلة.']
+    },
+    bazaar: {
+      img: 'assets/img/bazaar-lv5.webp',
+      en: ['Gift Bazaar', 'Daily gifts, surprises, and village treasures.'],
+      tr: ['Hediye Çarşısı', 'Günlük hediyeler ve renkli sürprizler.'],
+      ar: ['سوق الهدايا', 'هدايا يومية ومفاجآت جميلة لقريتك.']
+    },
+    fountain: {
+      img: 'assets/img/fountain-lv5.webp',
+      en: ['Oasis Fountain', 'Refreshing turquoise waters for your village.'],
+      tr: ['Vaha Çeşmesi', 'Köyüne ferahlık veren turkuaz sular.'],
+      ar: ['سبيل الواحة', 'مياه فيروزية منعشة تنعش قريتك.']
+    }
+  };
+
+  let activeBuilding = 'mosque';
+  const spotImg = document.getElementById('village-spot-img');
+  const spotName = document.getElementById('village-spot-name');
+  const spotLine = document.getElementById('village-spot-line');
+
+  function renderBuilding(key, animate) {
+    activeBuilding = key;
+    const item = BUILDINGS[key];
+    const lang = (window.GozcuSite && window.GozcuSite.getLang()) || 'en';
+    const copy = item[lang] || item.en;
+
+    if (animate && spotImg.getAttribute('src') !== item.img) {
+      spotImg.classList.add('is-swapping');
+      setTimeout(function () {
+        spotImg.src = item.img;
+        spotImg.alt = copy[0];
+        spotName.textContent = copy[0];
+        spotLine.textContent = copy[1];
+        spotImg.classList.remove('is-swapping');
+      }, 140);
+    } else {
+      spotImg.src = item.img;
+      spotImg.alt = copy[0];
+      spotName.textContent = copy[0];
+      spotLine.textContent = copy[1];
+    }
+
+    document.querySelectorAll('.village-tab').forEach(function (tab) {
+      const match = tab.dataset.building === key;
+      tab.classList.toggle('active', match);
+      tab.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.village-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      renderBuilding(tab.dataset.building, true);
+    });
+  });
+
+  window.onSiteLangChange = function () {
+    renderBuilding(activeBuilding, false);
+  };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

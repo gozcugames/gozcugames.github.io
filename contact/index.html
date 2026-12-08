@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | GozcuGames</title>
+  <meta name="description" content="Contact GozcuGames for support, feedback, or questions about Alif Ba Adventure.">
+  <meta name="theme-color" content="#060f1f">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+
+<canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand-link" href="../" aria-label="GozcuGames Home">
+      <img class="brand-icon" src="../assets/img/app-icon.webp" alt="Alif Ba Adventure Icon" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">GozcuGames</span>
+        <span class="brand-sub" data-i18n="brandSub">Alif Ba Adventure</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="../" data-i18n="navHome">Home</a>
+      <a href="../privacyPolicy/" data-i18n="navPrivacy">Privacy Policy</a>
+      <a href="./" class="active" aria-current="page" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="ar">AR</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="container contact-layout">
+    <div class="page-hero">
+      <img class="page-hero-mascot" src="../assets/img/owl-mascot.webp" alt="GozcuGames Owl Mascot" width="96" height="96">
+      <h1 class="page-title" data-i18n="contactTitle">Contact Us</h1>
+      <p class="page-sub" data-i18n="contactSub">Questions, suggestions, or support? Send us a quick note.</p>
+    </div>
+
+    <div class="glass-panel">
+      <div class="topic-chips" role="group" aria-label="Quick Topics">
+        <button type="button" class="topic-chip" data-topic="suggestion" data-i18n="topicSuggestion">Suggestion</button>
+        <button type="button" class="topic-chip" data-topic="support" data-i18n="topicSupport">Support</button>
+        <button type="button" class="topic-chip" data-topic="bug" data-i18n="topicBug">Bug Report</button>
+        <button type="button" class="topic-chip" data-topic="other" data-i18n="topicOther">Other</button>
+      </div>
+
+      <form id="apps-script-form">
+        <div class="field">
+          <label for="subject" data-i18n="subjectLabel">Subject</label>
+          <input type="text" id="subject" name="subject" data-i18n-placeholder="subjectPlaceholder" placeholder="What is this about?" required>
+        </div>
+
+        <div class="field">
+          <label for="message" data-i18n="messageLabel">Message</label>
+          <textarea id="message" name="message" data-i18n-placeholder="messagePlaceholder" placeholder="Write your message here…" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full" id="submit-btn" data-i18n="send">Send Message</button>
+        <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="direct-email-bar">
+        <a class="email-pill" href="mailto:gozcugamesofficial@gmail.com">gozcugamesofficial@gmail.com</a>
+        <button type="button" class="copy-btn" data-copy-email="gozcugamesofficial@gmail.com" data-i18n="copyEmail">Copy email</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="horizon-band" aria-hidden="true">
+  <img src="../assets/img/horizon-ottoman.webp" alt="" width="2400" height="300">
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="../">
+      <img src="../assets/img/app-icon.webp" alt="GozcuGames" width="30" height="30">
+      <span>GozcuGames</span>
+    </a>
+
+    <div class="footer-links">
+      <a href="../" data-i18n="navHome">Home</a>
+      <a href="../privacyPolicy/" data-i18n="navPrivacy">Privacy Policy</a>
+      <a href="mailto:gozcugamesofficial@gmail.com">gozcugamesofficial@gmail.com</a>
+    </div>
+
+    <div class="footer-copy">© 2026 GozcuGames · <span data-i18n="footerRights">All rights reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+  window.PAGE_I18N = {
+    en: {
+      pageTitle: 'Contact | GozcuGames',
+      contactTitle: 'Contact Us',
+      contactSub: 'Questions, suggestions, or support? Send us a quick note.',
+      topicSuggestion: 'Suggestion',
+      topicSupport: 'Support',
+      topicBug: 'Bug Report',
+      topicOther: 'Other',
+      subjectLabel: 'Subject',
+      subjectPlaceholder: 'What is this about?',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Write your message here…',
+      send: 'Send Message',
+      sending: 'Sending…',
+      ok: 'Your message was sent successfully!',
+      err: 'Something went wrong, please try again.'
+    },
+    tr: {
+      pageTitle: 'İletişim | GozcuGames',
+      contactTitle: 'Bize Ulaşın',
+      contactSub: 'Soru, öneri veya destek için bize kısaca yazabilirsiniz.',
+      topicSuggestion: 'Öneri',
+      topicSupport: 'Destek',
+      topicBug: 'Hata Bildirimi',
+      topicOther: 'Diğer',
+      subjectLabel: 'Konu',
+      subjectPlaceholder: 'Mesajınızın konusu…',
+      messageLabel: 'Mesaj',
+      messagePlaceholder: 'Mesajınızı buraya yazın…',
+      send: 'Mesaj Gönder',
+      sending: 'Gönderiliyor…',
+      ok: 'Mesajınız başarıyla gönderildi!',
+      err: 'Bir hata oluştu, lütfen tekrar deneyin.'
+    },
+    ar: {
+      pageTitle: 'تواصل معنا | GozcuGames',
+      contactTitle: 'تواصل معنا',
+      contactSub: 'هل لديك سؤال أو اقتراح أو طلب دعم؟ أرسل لنا رسالة سريعة.',
+      topicSuggestion: 'اقتراح',
+      topicSupport: 'دعم فني',
+      topicBug: 'الإبلاغ عن خطأ',
+      topicOther: 'أخرى',
+      subjectLabel: 'الموضوع',
+      subjectPlaceholder: 'ما موضوع رسالتك؟',
+      messageLabel: 'الرسالة',
+      messagePlaceholder: 'اكتب رسالتك هنا…',
+      send: 'إرسال الرسالة',
+      sending: 'جارٍ الإرسال…',
+      ok: 'تم إرسال رسالتك بنجاح!',
+      err: 'حدث خطأ ما، يرجى المحاولة مرة أخرى.'
+    }
+  };
+</script>
+<script src="../assets/js/site.js"></script>
+<script>
+  (function () {
+    const subjectInput = document.getElementById('subject');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const form = document.getElementById('apps-script-form');
+    const chips = document.querySelectorAll('.topic-chip');
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        subjectInput.value = chip.textContent.trim();
+        subjectInput.focus();
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const t = window.GozcuSite.getDict();
+      submitBtn.textContent = t.sending;
+      submitBtn.disabled = true;
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+
+      const scriptUrl = 'https://script.google.com/macros/s/AKfycbww90aiOJUNRjDby6p9d8gd7rbWkc7aAPgiLHBdAHdMPcqWe7n0ggD52Lbw72JjByxt/exec';
+      const formData = new URLSearchParams(new FormData(form));
+
+      fetch(scriptUrl, { method: 'POST', body: formData, mode: 'no-cors' })
+        .then(function () {
+          submitBtn.textContent = t.send;
+          submitBtn.disabled = false;
+          statusMsg.textContent = t.ok;
+          statusMsg.className = 'status-msg ok';
+          form.reset();
+          chips.forEach(function (c) { c.classList.remove('active'); });
+        })
+        .catch(function (error) {
+          submitBtn.textContent = t.send;
+          submitBtn.disabled = false;
+          statusMsg.textContent = t.err;
+          statusMsg.className = 'status-msg err';
+          console.error('Contact form error:', error);
+        });
+    });
+  })();
+</script>
+</body>
+</html>
