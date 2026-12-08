@@ -27,8 +27,8 @@
       navContact: 'İletişim',
       brandSub: 'Elif Ba Macerası',
       footerRights: 'Tüm hakları saklıdır.',
-      storeAppKicker: 'App Store ile',
-      storePlayKicker: 'Google Play ile',
+      storeAppKicker: 'iOS için indir',
+      storePlayKicker: 'Android için indir',
       copied: 'Kopyalandı!',
       copyEmail: 'E-postayı kopyala'
     },
